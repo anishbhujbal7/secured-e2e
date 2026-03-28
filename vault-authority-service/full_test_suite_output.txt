@@ -1,0 +1,308 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------------------< [0;36mcom.vbsc:vault-authority[0;1m >----------------------[m
+[[1;34mINFO[m] [1mBuilding vault-authority 0.0.1-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/shubham/VBSC/vault-authority-service/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.5.2:test[m [1m(default-test)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m] Running com.vbsc.vault.integration.[1mClientAttestationIntegrationTest[m
+16:29:48.989 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.vbsc.vault.integration.ClientAttestationIntegrationTest]: ClientAttestationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:29:49.061 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.vbsc.vault.VaultApplication for test class com.vbsc.vault.integration.ClientAttestationIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-01-21T16:29:49.340+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : Starting ClientAttestationIntegrationTest using Java 21.0.9 with PID 683218 (started by shubham in /home/shubham/VBSC/vault-authority-service)
+2026-01-21T16:29:49.341+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-01-21T16:29:50.069+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-01-21T16:29:50.079+05:30  INFO 683218 --- [vault-authority] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-21T16:29:50.080+05:30  INFO 683218 --- [vault-authority] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-01-21T16:29:50.121+05:30  INFO 683218 --- [vault-authority] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-21T16:29:50.122+05:30  INFO 683218 --- [vault-authority] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 771 ms
+2026-01-21T16:29:50.213+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-21T16:29:50.323+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2c6c302f
+2026-01-21T16:29:50.325+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-21T16:29:50.911+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 39419 (http) with context path '/'
+2026-01-21T16:29:50.923+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : Started ClientAttestationIntegrationTest in 1.783 seconds (process running for 2.554)
+2026-01-21T16:29:50.966+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.MerkleTreeService  : No new log entries to include in Merkle root.
+2026-01-21T16:29:50.967+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SYSTEM_LIFECYCLE -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:50.969+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting transparency log chain integrity verification...
+2026-01-21T16:29:50.970+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No log entries to verify.
+2026-01-21T16:29:50.971+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting Merkle root signature verification...
+2026-01-21T16:29:50.972+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No Merkle roots to verify.
+2026-01-21T16:29:50.973+05:30  INFO 683218 --- [vault-authority] [           main] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SYSTEM_LIFECYCLE: event=STARTUP, version=1.0.0, timestamp=1768993190926
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/shubham/.m2/repository/net/bytebuddy/byte-buddy-agent/1.15.11/byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-01-21T16:29:51.753+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-21T16:29:51.753+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-21T16:29:51.754+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-01-21T16:29:51.880+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:51.888+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 5e2bd4c6c414d73d9c39f7bb47bdd4903cced0d08b218c06d40f8e111362aeac
+2026-01-21T16:29:51.891+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-2] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=nonce-mismatch.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:51.970+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:51.976+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 914f8895d9969d97eb47f09c1a63371a238e79add84d9864b60e21ec570f4adc
+2026-01-21T16:29:51.979+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-6] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=nonce-replay.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.007+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: a248e47725d38cb40aa99515001678887da994cd7f67b2a9110c3ba8cad370f3
+2026-01-21T16:29:52.058+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-1] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.064+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-1] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 77d3dff7aa09af2d2830deadecb8addb4cbbb93ec0c2bdbf5b27d47452556fef
+2026-01-21T16:29:52.067+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-1] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=full-flow.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.084+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-3] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: 7571c544d569695d0f548493cbeb6b872a333dd121231a031f80d13eb27b069b
+2026-01-21T16:29:52.120+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-5] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.130+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-5] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 3df9ffe334fc3566690603fc2d56032c18603b174921f138331f67274ff09bba
+2026-01-21T16:29:52.132+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-5] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=sig-verify.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.148+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-7] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: ce30a5b00d1647ea9046afc72ca7734c30071503ad46b00244c2ae32e218b0da
+2026-01-21T16:29:52.183+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-9] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.189+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-9] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: fc43b8aef8db32532469a2cf55bc65e2edeac2df71cbe9f7a66a59de97226a36
+2026-01-21T16:29:52.192+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-9] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=multi-client-policy.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.207+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-1] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: 46f7c10963b0f60c907237ef626e758e075f6fc92d3b9681579d3ec7814f4153
+2026-01-21T16:29:52.263+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.268+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 3ee4fe9e0f86e45bbbe381245435f96e0b504d2ac03f441451483ac3912ab9b4
+2026-01-21T16:29:52.271+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-4] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=policy-deny.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.283+05:30  WARN 683218 --- [vault-authority] [o-auto-1-exec-6] com.vbsc.vault.security.PolicyEngine     : Policy rejection: Client IEsdDKdqnu8NLuzoujMv+9HiCp1PEkxE41zJ665MmYs= not in allowed list
+2026-01-21T16:29:52.316+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.322+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 8572225dd9b39c425342a5762904586fcaca6f59e96fbb5d8b1508808eba96f7
+2026-01-21T16:29:52.325+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-8] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=invalid-sig.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.390+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.397+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 0f3692c2758983f0a7635f11309d797b872ad1a7144ed2268110d05ec0d06b40
+2026-01-21T16:29:52.401+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-2] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=decrypt-test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.418+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: 32d8b8e1a8d748aa5a21fb5aeed20ce92c926c863cbc5d3ca4031c4ffb1770ed
+2026-01-21T16:29:52.451+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.457+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: da6bedf94055b04fb743a496a6bc11167509b77a25ecc095d1e86e187fd5fac3
+2026-01-21T16:29:52.460+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-6] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=policy-allow.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.475+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: ed23243ff2d051d50e69d3b47c16d6fffaa5e61f296a5057bf3c30ed65a41a40
+2026-01-21T16:29:52.507+05:30  INFO 683218 --- [vault-authority] [-auto-1-exec-10] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.513+05:30  INFO 683218 --- [vault-authority] [-auto-1-exec-10] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 99ec81baac99c813495e30194c8cc1ed9902a31f1f6844aa5300abd19c4af9f9
+2026-01-21T16:29:52.515+05:30  INFO 683218 --- [vault-authority] [-auto-1-exec-10] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=null-policy.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.530+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: d93a390cbac20b4a55269cbb7c9aeec9c1deb8f56261c2c2dd94e527b267db38
+2026-01-21T16:29:52.564+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.569+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 18541ee3995b41a81d6ee7f16c84991fe459f9441f4db3ffe0d7f580e63fb070
+2026-01-21T16:29:52.572+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-4] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=chain-test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:52.588+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: 2d4a92872f6c9c343115bf17dde1705738d4a09ad4123b80b3675f85364aa3db
+2026-01-21T16:29:52.606+05:30  INFO 683218 --- [vault-authority] [o-auto-1-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: 936deed33085da46d104473b7b55735c3dda726e0a60e4e4787328b1ef000900
+2026-01-21T16:29:52.622+05:30  INFO 683218 --- [vault-authority] [-auto-1-exec-10] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: 102e57065fde0066db0a2e76c128b597798372caab3d3cc9aeafb77e545a29c4
+2026-01-21T16:29:52.643+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-21T16:29:52.645+05:30  INFO 683218 --- [vault-authority] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-21T16:29:52.648+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-21T16:29:52.656+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-01-21T16:29:52.686+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : Starting ClientAttestationIntegrationTest using Java 21.0.9 with PID 683218 (started by shubham in /home/shubham/VBSC/vault-authority-service)
+2026-01-21T16:29:52.686+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-01-21T16:29:52.852+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-01-21T16:29:52.853+05:30  INFO 683218 --- [vault-authority] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-21T16:29:52.853+05:30  INFO 683218 --- [vault-authority] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-01-21T16:29:52.870+05:30  INFO 683218 --- [vault-authority] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-21T16:29:52.870+05:30  INFO 683218 --- [vault-authority] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 182 ms
+2026-01-21T16:29:52.893+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-01-21T16:29:52.897+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1fe7fa16
+2026-01-21T16:29:52.897+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-01-21T16:29:52.989+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 42007 (http) with context path '/'
+2026-01-21T16:29:52.992+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : Started ClientAttestationIntegrationTest in 0.327 seconds (process running for 4.623)
+2026-01-21T16:29:52.994+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.MerkleTreeService  : No new log entries to include in Merkle root.
+2026-01-21T16:29:52.995+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting transparency log chain integrity verification...
+2026-01-21T16:29:52.996+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SYSTEM_LIFECYCLE -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:52.996+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No log entries to verify.
+2026-01-21T16:29:52.996+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting Merkle root signature verification...
+2026-01-21T16:29:52.997+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No Merkle roots to verify.
+2026-01-21T16:29:52.999+05:30  INFO 683218 --- [vault-authority] [           main] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SYSTEM_LIFECYCLE: event=STARTUP, version=1.0.0, timestamp=1768993192993
+2026-01-21T16:29:53.014+05:30  INFO 683218 --- [vault-authority] [o-auto-2-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-21T16:29:53.014+05:30  INFO 683218 --- [vault-authority] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-21T16:29:53.015+05:30  INFO 683218 --- [vault-authority] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-01-21T16:29:53.036+05:30  INFO 683218 --- [vault-authority] [o-auto-2-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:53.043+05:30  INFO 683218 --- [vault-authority] [o-auto-2-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 8f38a90c057abeff1262cc96ec6cd5fd721456826b44dc7f2f5a9d7192d52369
+2026-01-21T16:29:53.046+05:30  INFO 683218 --- [vault-authority] [o-auto-2-exec-2] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=log-test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:53.067+05:30  INFO 683218 --- [vault-authority] [o-auto-2-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: eaea1bb4b115de6b942ee88838ad183dcd847ffad655ea2bc03f16f463665920
+2026-01-21T16:29:53.108+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-21T16:29:53.109+05:30  INFO 683218 --- [vault-authority] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-21T16:29:53.111+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-01-21T16:29:53.126+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-01-21T16:29:53.149+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : Starting ClientAttestationIntegrationTest using Java 21.0.9 with PID 683218 (started by shubham in /home/shubham/VBSC/vault-authority-service)
+2026-01-21T16:29:53.149+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-01-21T16:29:53.319+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-01-21T16:29:53.320+05:30  INFO 683218 --- [vault-authority] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-21T16:29:53.320+05:30  INFO 683218 --- [vault-authority] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-01-21T16:29:53.329+05:30  INFO 683218 --- [vault-authority] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-21T16:29:53.329+05:30  INFO 683218 --- [vault-authority] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 179 ms
+2026-01-21T16:29:53.347+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-01-21T16:29:53.352+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1cf4d454
+2026-01-21T16:29:53.353+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-01-21T16:29:53.434+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 33097 (http) with context path '/'
+2026-01-21T16:29:53.438+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ClientAttestationIntegrationTest : Started ClientAttestationIntegrationTest in 0.307 seconds (process running for 5.069)
+2026-01-21T16:29:53.440+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.MerkleTreeService  : No new log entries to include in Merkle root.
+2026-01-21T16:29:53.441+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting transparency log chain integrity verification...
+2026-01-21T16:29:53.444+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SYSTEM_LIFECYCLE -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:53.444+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No log entries to verify.
+2026-01-21T16:29:53.444+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting Merkle root signature verification...
+2026-01-21T16:29:53.445+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No Merkle roots to verify.
+2026-01-21T16:29:53.450+05:30  INFO 683218 --- [vault-authority] [           main] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SYSTEM_LIFECYCLE: event=STARTUP, version=1.0.0, timestamp=1768993193439
+2026-01-21T16:29:53.465+05:30  INFO 683218 --- [vault-authority] [o-auto-3-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-21T16:29:53.465+05:30  INFO 683218 --- [vault-authority] [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-21T16:29:53.466+05:30  INFO 683218 --- [vault-authority] [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-01-21T16:29:53.484+05:30  INFO 683218 --- [vault-authority] [o-auto-3-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:53.489+05:30  INFO 683218 --- [vault-authority] [o-auto-3-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: e3993cc41c7413f71647bc5051dac897d4bef8ecfee192c9c0aa3da1c99485ce
+2026-01-21T16:29:53.493+05:30  INFO 683218 --- [vault-authority] [o-auto-3-exec-2] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=test-server.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:53.515+05:30  INFO 683218 --- [vault-authority] [o-auto-3-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: 98704c898a11941a69f86c84d8f90419b3281f5cf4c0fa731983d0849fd87519
+2026-01-21T16:29:53.529+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-21T16:29:53.530+05:30  INFO 683218 --- [vault-authority] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-21T16:29:53.532+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-01-21T16:29:53.542+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m15[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.665 s -- in com.vbsc.vault.integration.[1mClientAttestationIntegrationTest[m
+[[1;34mINFO[m] Running com.vbsc.vault.integration.[1mServerHandshakeIntegrationTest[m
+2026-01-21T16:29:53.552+05:30  INFO 683218 --- [vault-authority] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.vbsc.vault.integration.ServerHandshakeIntegrationTest]: ServerHandshakeIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-01-21T16:29:53.554+05:30  INFO 683218 --- [vault-authority] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.vbsc.vault.VaultApplication for test class com.vbsc.vault.integration.ServerHandshakeIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-01-21T16:29:53.583+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ServerHandshakeIntegrationTest   : Starting ServerHandshakeIntegrationTest using Java 21.0.9 with PID 683218 (started by shubham in /home/shubham/VBSC/vault-authority-service)
+2026-01-21T16:29:53.583+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ServerHandshakeIntegrationTest   : No active profile set, falling back to 1 default profile: "default"
+2026-01-21T16:29:53.692+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-01-21T16:29:53.693+05:30  INFO 683218 --- [vault-authority] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-21T16:29:53.693+05:30  INFO 683218 --- [vault-authority] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-01-21T16:29:53.701+05:30  INFO 683218 --- [vault-authority] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-21T16:29:53.702+05:30  INFO 683218 --- [vault-authority] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 117 ms
+2026-01-21T16:29:53.714+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-01-21T16:29:53.717+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7611e295
+2026-01-21T16:29:53.718+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-01-21T16:29:53.823+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 39209 (http) with context path '/'
+2026-01-21T16:29:53.828+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.i.ServerHandshakeIntegrationTest   : Started ServerHandshakeIntegrationTest in 0.27 seconds (process running for 5.459)
+2026-01-21T16:29:53.830+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.MerkleTreeService  : No new log entries to include in Merkle root.
+2026-01-21T16:29:53.831+05:30  INFO 683218 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SYSTEM_LIFECYCLE -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:53.831+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting transparency log chain integrity verification...
+2026-01-21T16:29:53.832+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No log entries to verify.
+2026-01-21T16:29:53.832+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting Merkle root signature verification...
+2026-01-21T16:29:53.833+05:30  INFO 683218 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No Merkle roots to verify.
+2026-01-21T16:29:53.837+05:30  INFO 683218 --- [vault-authority] [           main] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SYSTEM_LIFECYCLE: event=STARTUP, version=1.0.0, timestamp=1768993193829
+2026-01-21T16:29:53.851+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-21T16:29:53.851+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-01-21T16:29:53.851+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-01-21T16:29:53.875+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-3] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:53.880+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-3] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 63d4f8f33e0bc59d81465fd25e1057bfaf54f2a524594efe4f8072302235b465
+2026-01-21T16:29:53.883+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-3] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=persistence-test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:53.916+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:53.921+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 6248881e573ff3eacefe440b307a3c4310b9457fcb705d679c4ede92a6d8a299
+2026-01-21T16:29:53.924+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=audit-test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.085+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.088+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.088+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-7] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.088+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.088+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.091+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: fe08e677d33fe5485ec45cd61635f7ca988c93f37c325bd63d41ec35e51707c7
+2026-01-21T16:29:54.092+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-7] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 8fe0d873065470d67c10040412a8a4a98a3f59d8dac40900f0b6bb372d06d0a4
+2026-01-21T16:29:54.093+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 7ab03c2ef5e67c75e2fb3674b46f37c6643df4e3536343deccf3f214df7a9bf6
+2026-01-21T16:29:54.094+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 7ab03c2ef5e67c75e2fb3674b46f37c6643df4e3536343deccf3f214df7a9bf6
+2026-01-21T16:29:54.094+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 7ab03c2ef5e67c75e2fb3674b46f37c6643df4e3536343deccf3f214df7a9bf6
+2026-01-21T16:29:54.094+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-4] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=concurrent1.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.096+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-7] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=concurrent3.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.097+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-8] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=concurrent4.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.097+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=concurrent2.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.098+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-6] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=concurrent0.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.123+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-9] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.128+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-9] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 7bd970437204cd84c0d2bd85cdba45454f935376fcd459527a758c03e7d1a3fa
+2026-01-21T16:29:54.130+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-9] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=full-test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.171+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.176+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-4] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 55cef9f6137d144e3175a52dfa39b5d504d68ea5c2742054392d0f1a39050603
+2026-01-21T16:29:54.179+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-4] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.204+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.210+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-8] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 71552a95d36420fe810d02c512e352960c59e8cbc5c027cfa7044e8e5fa4c61f
+2026-01-21T16:29:54.212+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-8] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=signature-test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.239+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.244+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-6] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 5a33213097228e7cd1472585514195aa61223474ab3ff73378b6dce624cce84c
+2026-01-21T16:29:54.247+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-6] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=replay-test.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.278+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.282+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 6532805489c73500bae746145b5e2f7792e7bdb8e49ca0378e63da10dbb13fea
+2026-01-21T16:29:54.285+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=duplicate.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.299+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: c182fb70592548c9a7e1f91e04af6f87df94cbb8783bc3d6a82dae6c3c7f69e3
+2026-01-21T16:29:54.304+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: c3a4f63126324928c21d0c9242e125f2d98f631fad15aaa0f799a2b5bbf743ee
+2026-01-21T16:29:54.307+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-2] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=duplicate.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.354+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.359+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: e6fc15b603080c46cbd677fb668cea13f4a8a56ad564b8d2c9d1e10724be0eec
+2026-01-21T16:29:54.361+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-5] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=server0.example.com, action=REGISTERED, reason=New server registration
+2026-01-21T16:29:54.374+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-3] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 4fd79d98b6d4877ed1c71fe86a335de7f2eb81591291944f402c12e1468bf2af
+2026-01-21T16:29:54.378+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-3] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: a69870d1d8eb5af3a1bf0bf9726f35dd316cae29efd2e5d57a60da22d94aeaf5
+2026-01-21T16:29:54.380+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-3] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=server1.example.com, action=REGISTERED, reason=New server registration
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m14[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.840 s -- in com.vbsc.vault.integration.[1mServerHandshakeIntegrationTest[m
+[[1;34mINFO[m] Running com.vbsc.vault.integration.[1mTrustCycleEndToEndTest[m
+2026-01-21T16:29:54.396+05:30  INFO 683218 --- [vault-authority] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.vbsc.vault.integration.TrustCycleEndToEndTest]: TrustCycleEndToEndTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-01-21T16:29:54.401+05:30  INFO 683218 --- [vault-authority] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.vbsc.vault.VaultApplication for test class com.vbsc.vault.integration.TrustCycleEndToEndTest
+Step 1: Registering Server...
+2026-01-21T16:29:54.435+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: SERVER_REGISTERED -> prevHash: 0000000000000000000000000000000000000000000000000000000000000000
+2026-01-21T16:29:54.440+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ADMIN_SERVER_BINDING_CHANGE -> prevHash: 5ebd209216ca00d3f8f9716e1b39fc346e007c249ba5212d560e4740ac3120ef
+2026-01-21T16:29:54.443+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-1] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SERVER_BINDING_CHANGE: domain=trust-cycle.example.com, action=REGISTERED, reason=New server registration
+Step 2: Performing Client Attestation...
+2026-01-21T16:29:54.460+05:30  INFO 683218 --- [vault-authority] [o-auto-4-exec-2] c.v.v.security.TransparencyLogService    : Chained transparency log entry created: ATTESTATION_ISSUED -> prevHash: bf7c7932eee18eae20a548eaec465e5e84a59903b5db492168dddaeef15561df
+Step 3: Generating Merkle Root...
+2026-01-21T16:29:54.470+05:30  INFO 683218 --- [vault-authority] [           main] c.vbsc.vault.security.MerkleTreeService  : New Merkle root generated: lastLogId=570, rootHash=2f76aa5365a014ac6a24939143467a335d87a6f6d3c8e9a325d1e8a2ab8b298e
+Latest Root Hash: L3aqU2WgFKxqJJORQ0Z6M12HpvbTyOmjJdHooquLKY4=
+Step 4: Verifying Inclusion Proof...
+Attestation Log ID: 570
+Inclusion Proof Path Length: 2
+Trust Cycle Verification Complete!
+2026-01-21T16:29:54.535+05:30  INFO 683218 --- [vault-authority] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-21T16:29:54.536+05:30  INFO 683218 --- [vault-authority] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-21T16:29:54.542+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-01-21T16:29:54.544+05:30  INFO 683218 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m1[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.154 s -- in com.vbsc.vault.integration.[1mTrustCycleEndToEndTest[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Results:
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1;32mTests run: 30, Failures: 0, Errors: 0, Skipped: 0[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  7.361 s
+[[1;34mINFO[m] Finished at: 2026-01-21T16:29:54+05:30
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m

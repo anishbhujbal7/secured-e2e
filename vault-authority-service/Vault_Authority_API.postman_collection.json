@@ -1,0 +1,283 @@
+{
+    "info": {
+        "_postman_id": "a1b2c3d4-e5f6-4a5b-b6c7-d8e9f0a1b2c3",
+        "name": "Vault Authority Service",
+        "description": "API collection for testing the Vault Authority Service including Server Registration, Client Attestation, and Transparency Log Audit.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Server Registration",
+            "item": [
+                {
+                    "name": "1. Initiate Registration",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"domain\": \"{{domain}}\",\n    \"serverSigningPublicKey\": \"{{serverSigningPublicKey}}\",\n    \"serverEncryptionPublicKey\": \"{{serverEncryptionPublicKey}}\",\n    \"policy\": \"{{policy}}\",\n    \"expiresAt\": {{expiresAt}},\n    \"supportedTlsVersions\": [\"TLSv1.3\"],\n    \"supportedCipherSuites\": [\"TLS_AES_256_GCM_SHA384\"]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/server/register/initiate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "server",
+                                "register",
+                                "initiate"
+                            ]
+                        },
+                        "description": "Initial step to request a nonce for registration. Use `postman_helper.py` to generate the Public Key, Policy, and Expiry."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "2. Complete Registration",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"nonce\": \"{{nonce}}\",\n    \"domain\": \"{{domain}}\",\n    \"serverSigningPublicKey\": \"{{serverSigningPublicKey}}\",\n    \"serverEncryptionPublicKey\": \"{{serverEncryptionPublicKey}}\",\n    \"signature\": \"{{signature}}\",\n    \"policy\": \"{{policy}}\",\n    \"expiresAt\": {{expiresAt}},\n    \"supportedTlsVersions\": [\"TLSv1.3\"],\n    \"supportedCipherSuites\": [\"TLS_AES_256_GCM_SHA384\"]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/server/register/complete",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "server",
+                                "register",
+                                "complete"
+                            ]
+                        },
+                        "description": "Finalize server registration by providing a signature over (nonce + bindingHash). Use `postman_helper.py` to calculate the signature."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Client Attestation",
+            "item": [
+                {
+                    "name": "Verify Attestation",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"clientNonce\": \"{{clientNonce}}\",\n    \"targetDomain\": \"{{domain}}\",\n    \"clientSigningPublicKey\": \"{{serverSigningPublicKey}}\",\n    \"clientEncryptionPublicKey\": \"{{serverEncryptionPublicKey}}\",\n    \"timestamp\": {{timestamp}},\n    \"signature\": \"{{clientSignature}}\",\n    \"tlsVersions\": [],\n    \"cipherSuites\": [],\n    \"dnsPreference\": false\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/client/attest/verify",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "client",
+                                "attest",
+                                "verify"
+                            ]
+                        },
+                        "description": "Request a signed and encrypted attestation from the Vault. Requires a valid signature from the client."
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Audit & Transparency",
+            "item": [
+                {
+                    "name": "Latest Merkle Root",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/latest-root",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "audit",
+                                "latest-root"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Inclusion Proof",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/inclusion/{{logId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "audit",
+                                "inclusion",
+                                "{{logId}}"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "All Merkle Roots",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/roots",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "audit",
+                                "roots"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Admin Audit Events",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/admin/audit/events?startId=1&limit=100",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "admin",
+                                "audit",
+                                "events"
+                            ],
+                            "query": [
+                                {
+                                    "key": "startId",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "100"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8081",
+            "type": "string"
+        },
+        {
+            "key": "domain",
+            "value": "test-server.example.com",
+            "type": "string"
+        },
+        {
+            "key": "serverSigningPublicKey",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "serverEncryptionPublicKey",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "policy",
+            "value": "null",
+            "type": "string"
+        },
+        {
+            "key": "expiresAt",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "nonce",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "signature",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "encryptionPublicKey",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "clientNonce",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "timestamp",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "clientSignature",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "logId",
+            "value": "1",
+            "type": "string"
+        }
+    ]
+}

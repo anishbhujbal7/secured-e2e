@@ -1,0 +1,49 @@
+package com.vbsc.vault.integration;
+
+import com.vbsc.vault.dto.ClientAttestation;
+import com.vbsc.vault.dto.ServerRegistration;
+import com.vbsc.vault.repository.ServerBindingRepository;
+import com.vbsc.vault.repository.TransparencyLogRepository;
+import com.vbsc.vault.security.EncryptionEngine;
+import com.vbsc.vault.security.KeyMaster;
+import com.vbsc.vault.security.NonceService;
+import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
+import org.bouncycastle.crypto.agreement.X25519Agreement;
+import org.bouncycastle.crypto.generators.Ed25519KeyPairGenerator;
+import org.bouncycastle.crypto.params.*;
+import org.bouncycastle.crypto.signers.Ed25519Signer;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.concurrent.TimeUnit;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Phase 23: Integration Testing - Client Attestation
+ * 
+ * Comprehensive integration tests for the complete client attestation flow
+ * (Phases 9-13) testing policy enforcement, sign-then-encrypt delivery,
+ * and client-side verification.
+ */
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+public class ClientAttestationIntegrationTest {
+
+        @LocalServerPort
+        private int port;
+
+

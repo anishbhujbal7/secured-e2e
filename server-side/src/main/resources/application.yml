@@ -1,0 +1,137 @@
+server:
+  # Primary TLS port
+  port: 8443
+  
+  # SSL/TLS Configuration
+  ssl:
+    enabled: true
+    key-store: classpath:keystore/server-tls12.jks
+    key-store-password: changeit
+    key-store-type: JKS
+    key-alias: server-tls12
+    # TLS 1.2 configuration for primary port
+    enabled-protocols: TLSv1.2
+    ciphers:
+      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+      - TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+      - TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+
+spring:
+  application:
+    name: zero-trust-server
+  
+  # H2 Database Configuration
+  datasource:
+    url: jdbc:h2:file:./data/messaging;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+  
+  # JPA/Hibernate Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+  
+  # H2 Console (disabled in production)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+  # Jackson JSON Configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+# Custom Application Configuration
+app:
+  # Server identity
+  server:
+    domain: localhost
+    
+  # TLS Endpoints Configuration
+  tls:
+    endpoints:
+      # Port 8443: TLS 1.2 for normal/low sensitivity data
+      - port: 8443
+        version: TLSv1.2
+        keystore: classpath:keystore/server-tls12.jks
+        keystore-password: changeit
+        key-alias: server-tls12
+        ciphers:
+          - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+          - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+          - TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+          - TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+      
+      # Port 9443: TLS 1.3 for sensitive data
+      - port: 9443
+        version: TLSv1.3
+        keystore: classpath:keystore/server-tls13.jks
+        keystore-password: changeit
+        key-alias: server-tls13
+        ciphers:
+          - TLS_AES_128_GCM_SHA256
+  
+  # Vault Configuration
+  vault:
+    url: http://localhost:8081 
+    registration-endpoint: /vault/register
+    complaint-endpoint: /vault/complaint
+    mock-mode: false  # Use MockVault for local development
+  
+  # WebSocket Configuration
+  websocket:
+    endpoint: /ws
+    allowed-origins: "*"  # Restrict in production
+    max-text-message-size: 65536  # 64KB
+    max-binary-message-size: 0  # Disable binary messages
+    auth-timeout-seconds: 10  # Close connection if AUTH not received
+  
+  # Message Configuration
+  message:
+    max-offline-messages: 1000  # Per user
+    offline-message-ttl-days: 7  # Auto-delete after 7 days
+    cleanup-interval-hours: 24  # Run cleanup job every 24 hours
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.zerotrust.server: DEBUG
+    org.springframework.web: INFO
+    org.springframework.websocket: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/server.log
+    max-size: 10MB
+    max-history: 30
+
+# Management/Actuator endpoints (optional)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

@@ -1,0 +1,111 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------------------< [0;36mcom.vbsc:vault-authority[0;1m >----------------------[m
+[[1;34mINFO[m] [1mBuilding vault-authority 0.0.1-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/shubham/VBSC/vault-authority-service/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.5.2:test[m [1m(default-test)[m @ [36mvault-authority[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m] Running com.vbsc.vault.security.[1mVaultSecurityTests[m
+17:02:29.354 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.vbsc.vault.security.VaultSecurityTests]: VaultSecurityTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:02:29.457 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.vbsc.vault.VaultApplication for test class com.vbsc.vault.security.VaultSecurityTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.1)
+
+2026-02-05T17:02:29.818+05:30  INFO 81194 --- [vault-authority] [           main] c.v.vault.security.VaultSecurityTests    : Starting VaultSecurityTests using Java 21.0.9 with PID 81194 (started by shubham in /home/shubham/VBSC/vault-authority-service)
+2026-02-05T17:02:29.820+05:30  INFO 81194 --- [vault-authority] [           main] c.v.vault.security.VaultSecurityTests    : No active profile set, falling back to 1 default profile: "default"
+2026-02-05T17:02:30.886+05:30  INFO 81194 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-05T17:02:31.075+05:30  INFO 81194 --- [vault-authority] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5974b233
+2026-02-05T17:02:31.077+05:30  INFO 81194 --- [vault-authority] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+WARNING: VAULT_MASTER_KEY not set. Using fallback key.
+THIS IS ONLY ACCEPTABLE FOR DEVELOPMENT OR TESTING.
+2026-02-05T17:02:32.020+05:30  INFO 81194 --- [vault-authority] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-02-05T17:02:32.021+05:30  INFO 81194 --- [vault-authority] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-02-05T17:02:32.023+05:30  INFO 81194 --- [vault-authority] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-02-05T17:02:32.050+05:30  INFO 81194 --- [vault-authority] [           main] c.v.vault.security.VaultSecurityTests    : Started VaultSecurityTests in 2.5 seconds (process running for 3.392)
+2026-02-05T17:02:32.057+05:30  INFO 81194 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting Merkle root signature verification...
+2026-02-05T17:02:32.070+05:30  INFO 81194 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : No Merkle roots to verify.
+2026-02-05T17:02:32.071+05:30  INFO 81194 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Starting transparency log chain integrity verification...
+2026-02-05T17:02:32.085+05:30  INFO 81194 --- [vault-authority] [   scheduling-1] c.vbsc.vault.security.IntegrityMonitor   : Transparency log chain integrity verified: 1 entries checked
+2026-02-05T17:02:32.099+05:30  INFO 81194 --- [vault-authority] [           main] c.vbsc.vault.security.MerkleTreeService  : ⭐ New Merkle Root Signed: rootId=1, size=1, hash=0d6e51e07d4786d5afa46f9721b5a800b41c5889514e6911b70bddce3cf5f32d
+2026-02-05T17:02:32.100+05:30  INFO 81194 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : 🛡️ Cryptographic transparency maintained for ADMIN_SYSTEM_LIFECYCLE #67
+2026-02-05T17:02:32.104+05:30  INFO 81194 --- [vault-authority] [           main] c.vbsc.vault.security.AdminAuditService  : Administrative event logged: SYSTEM_LIFECYCLE: event=STARTUP, version=1.0.0, timestamp=1770291152053
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/shubham/.m2/repository/net/bytebuddy/byte-buddy-agent/1.15.11/byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-02-05T17:02:32.862+05:30  INFO 81194 --- [vault-authority] [           main] c.vbsc.vault.security.MerkleTreeService  : ⭐ New Merkle Root Signed: rootId=27, size=2, hash=dca5872df7b5bb85e90e1d512337d73bfbf155f5bfa607b2fc387de6a9c80c97
+2026-02-05T17:02:32.862+05:30  INFO 81194 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : 🛡️ Cryptographic transparency maintained for TEST_MERKLE_0 #68
+2026-02-05T17:02:32.873+05:30  INFO 81194 --- [vault-authority] [           main] c.vbsc.vault.security.MerkleTreeService  : ⭐ New Merkle Root Signed: rootId=28, size=3, hash=caad5af8f57b89d0f91e7bfc3263cf9cb739c3ec59e22b22999a3888dbbf5731
+2026-02-05T17:02:32.874+05:30  INFO 81194 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : 🛡️ Cryptographic transparency maintained for TEST_MERKLE_1 #69
+2026-02-05T17:02:32.886+05:30  INFO 81194 --- [vault-authority] [           main] c.vbsc.vault.security.MerkleTreeService  : ⭐ New Merkle Root Signed: rootId=29, size=4, hash=84b33a333cca8c370dcb7abd49e15d57b55590e4b2e4056e000b8cf27004b702
+2026-02-05T17:02:32.887+05:30  INFO 81194 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : 🛡️ Cryptographic transparency maintained for TEST_MERKLE_2 #70
+2026-02-05T17:02:32.898+05:30  INFO 81194 --- [vault-authority] [           main] c.vbsc.vault.security.MerkleTreeService  : ⭐ New Merkle Root Signed: rootId=30, size=5, hash=7555865d7f7f7a4885afd883fd93fc01bd2e3d131a8738fa9fb1f535d7872a46
+2026-02-05T17:02:32.899+05:30  INFO 81194 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : 🛡️ Cryptographic transparency maintained for TEST_MERKLE_3 #71
+2026-02-05T17:02:32.909+05:30  INFO 81194 --- [vault-authority] [           main] c.vbsc.vault.security.MerkleTreeService  : ⭐ New Merkle Root Signed: rootId=31, size=6, hash=67f4f7c53ff7cd7e97fb99c562631f40ccb947d1e91c235e060f8d8c91a72389
+2026-02-05T17:02:32.910+05:30  INFO 81194 --- [vault-authority] [           main] c.v.v.security.TransparencyLogService    : 🛡️ Cryptographic transparency maintained for TEST_MERKLE_4 #72
+[[1;31mERROR[m] [1;31mTests [0;1mrun: [0;1m1[m, [1;31mFailures: [0;1;31m1[m, Errors: 0, Skipped: 0, Time elapsed: 3.712 s[1;31m <<< FAILURE![m -- in com.vbsc.vault.security.[1mVaultSecurityTests[m
+[[1;31mERROR[m] com.vbsc.vault.security.VaultSecurityTests.testMerkleTreeGeneration -- Time elapsed: 0.813 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at com.vbsc.vault.security.VaultSecurityTests.testMerkleTreeGeneration(VaultSecurityTests.java:245)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Results:
+[[1;34mINFO[m] 
+[[1;31mERROR[m] [1;31mFailures: [m
+[[1;31mERROR[m] [1;31m  VaultSecurityTests.testMerkleTreeGeneration:245 expected: <true> but was: <false>[m
+[[1;34mINFO[m] 
+[[1;31mERROR[m] [1;31mTests run: 1, Failures: 1, Errors: 0, Skipped: 0[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;31mBUILD FAILURE[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  5.215 s
+[[1;34mINFO[m] Finished at: 2026-02-05T17:02:33+05:30
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;31mERROR[m] Failed to execute goal [32morg.apache.maven.plugins:maven-surefire-plugin:3.5.2:test[m [1m(default-test)[m on project [36mvault-authority[m: [1;31mThere are test failures.[m
+[[1;31mERROR[m] [1;31m[m
+[[1;31mERROR[m] [1;31mSee /home/shubham/VBSC/vault-authority-service/target/surefire-reports for the individual test results.[m
+[[1;31mERROR[m] [1;31mSee dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.[m
+[[1;31mERROR[m] -> [1m[Help 1][m
+[[1;31mERROR[m] 
+[[1;31mERROR[m] To see the full stack trace of the errors, re-run Maven with the [1m-e[m switch.
+[[1;31mERROR[m] Re-run Maven using the [1m-X[m switch to enable full debug logging.
+[[1;31mERROR[m] 
+[[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
+[[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

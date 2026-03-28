@@ -1,0 +1,2 @@
+# This file ensures the keystore directory is tracked by git
+# Actual keystore files are gitignored for security

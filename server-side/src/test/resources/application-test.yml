@@ -1,0 +1,76 @@
+server:
+  ssl:
+    enabled: false
+spring:
+  application:
+    name: zero-trust-server-test
+  
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  
+  h2:
+    console:
+      enabled: false
+  
+  mvc:
+    throw-exception-if-no-handler-found: true
+  
+  web:
+    resources:
+      add-mappings: false
+
+app:
+  server:
+    domain: localhost
+  
+  tls:
+    endpoints:
+      - port: 0
+        version: TLSv1.2
+        keystore: classpath:keystore/server-tls12.jks
+        keystore-password: changeit
+        key-alias: server-tls12
+        ciphers:
+          - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+      
+      - port: 0
+        version: TLSv1.3
+        keystore: classpath:keystore/server-tls13.jks
+        keystore-password: changeit
+        key-alias: server-tls13
+        ciphers:
+          - TLS_AES_256_GCM_SHA384
+  
+  vault:
+    url: http://localhost:8200
+    registration-endpoint: /vault/register
+    complaint-endpoint: /vault/complaint
+    mock-mode: true
+  
+  websocket:
+    endpoint: /ws
+    allowed-origins: "*"
+    max-text-message-size: 65536
+    max-binary-message-size: 0
+    auth-timeout-seconds: 10
+  
+  message:
+    max-offline-messages: 1000
+    offline-message-ttl-days: 7
+    cleanup-interval-hours: 24
+
+logging:
+  level:
+    root: WARN
+    com.zerotrust.server: INFO
+    org.springframework.web: WARN
+    org.springframework.websocket: INFO

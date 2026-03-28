@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VBSC | Secure Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --bg: #0f172a;
+            --sidebar-bg: rgba(15, 23, 42, 0.9);
+            --card-bg: rgba(30, 41, 59, 0.6);
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bubble-me: #6366f1;
+            --bubble-them: #334155;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(192, 132, 252, 0.1) 0%, transparent 50%);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        input {
+            pointer-events: auto;
+            user-select: text;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        input::placeholder {
+            color: var(--text-dim);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .sidebar {
+            width: 340px;
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(30px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            z-index: 20;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-dim);
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.connected {
+            background: var(--success);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .user-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .user-item {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(30, 41, 59, 0.3);
+        }
+
+        .user-item:hover {
+            background: rgba(30, 41, 59, 0.6);
+            transform: translateX(5px);
+        }
+
+        .user-item.active {
+            background: var(--primary);
+        }
+
+        .user-item .username {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-item .status {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lock-icon {
+            font-size: 0.75rem;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 1.5rem 2.5rem;
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+        }
+
+        .chat-header h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .chat-header .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.5);
+        }
+
+        .message {
+            max-width: 65%;
+            padding: 1rem 1.5rem;
+            border-radius: 22px;
+            animation: messageSlideIn 0.3s ease;
+            word-wrap: break-word;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.me {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .message.them {
+            align-self: flex-start;
+            background: var(--bubble-them);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            gap: 1.25rem;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .chat-input-wrapper input {
+            width: 100%;
+            padding: 1.1rem 1.5rem;
+            border-radius: 16px;
+            outline: none;
+        }
+
+        #send-btn {
+            padding: 1.1rem 2rem;
+            border-radius: 16px;
+            white-space: nowrap;
+        }
+
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .login-card {
+            width: 440px;
+            padding: 3.5rem;
+            border-radius: 32px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1.1rem 1.25rem;
+            border-radius: 14px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 14px;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        #login-status {
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            min-height: 1.5rem;
+            color: var(--text-dim);
+            transition: all 0.3s ease;
+        }
+
+        #login-status.error {
+            color: var(--error);
+        }
+
+        #login-status.success {
+            color: var(--success);
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-dim);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .spinner {
+            border: 3px solid rgba(99, 102, 241, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <h1>VBSC</h1>
+
+            <div class="input-group">
+                <label>Identify yourself</label>
+                <input type="text" id="username-input" value="alice@localhost" autofocus>
+            </div>
+
+            <div class="input-group">
+                <label>Relay Domain</label>
+                <input type="text" id="domain-input" value="localhost">
+            </div>
+
+            <button id="login-btn" class="login-btn">Initialize</button>
+            <p id="login-status"></p>
+        </div>
+    </div>
+
+    <div class="sidebar" id="sidebar" style="display:none;">
+        <div class="sidebar-header">
+            <h2 id="current-user">VBSC</h2>
+            <div class="status-indicator">
+                <div class="status-dot" id="status-dot"></div>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </div>
+        <div class="user-list" id="user-list">
+            <div class="empty-state">
+                <div class="spinner"></div>
+                <p style="margin-top: 1rem;">Loading users...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-area" id="chat-area" style="display:none;">
+        <div class="chat-header" id="chat-header" style="display:none;">
+            <h3 id="chat-title">Select a user to start chatting</h3>
+            <div class="subtitle" id="chat-subtitle"></div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+            <div class="empty-state">
+                <h3>Welcome to VBSC</h3>
+                <p>Select a user from the sidebar to start a secure conversation</p>
+            </div>
+        </div>
+
+        <div class="chat-input-area" id="chat-input-area" style="display:none;">
+            <div class="chat-input-wrapper">
+                <input id="message-input" placeholder="Write an E2E encrypted message...">
+            </div>
+            <button id="send-btn">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        const state = {
+            username: null,
+            domain: null,
+            connected: false,
+            activeChat: null,
+            users: [],
+            messages: new Map(),
+            lastPoll: 0,
+            pollInterval: null,
+            userPollInterval: null
+        };
+
+        // DOM elements
+        const loginOverlay = document.getElementById('login-overlay');
+        const sidebar = document.getElementById('sidebar');
+        const chatArea = document.getElementById('chat-area');
+        const loginBtn = document.getElementById('login-btn');
+        const loginStatus = document.getElementById('login-status');
+        const usernameInput = document.getElementById('username-input');
+        const domainInput = document.getElementById('domain-input');
+        const currentUserEl = document.getElementById('current-user');
+        const statusDot = document.getElementById('status-dot');
+        const statusText = document.getElementById('status-text');
+        const userList = document.getElementById('user-list');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatHeader = document.getElementById('chat-header');
+        const chatTitle = document.getElementById('chat-title');
+        const chatSubtitle = document.getElementById('chat-subtitle');
+        const chatInputArea = document.getElementById('chat-input-area');
+        const messageInput = document.getElementById('message-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        // API calls
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const options = {
+                method,
+                headers: { 'Content-Type': 'application/json' }
+            };
+            if (body) options.body = JSON.stringify(body);
+
+            const response = await fetch(`/api/connection${endpoint}`, options);
+            return await response.json();
+        }
+
+        // Connect to relay
+        async function connect() {
+            const username = usernameInput.value.trim();
+            const domain = domainInput.value.trim();
+
+            if (!username || !domain) {
+                showLoginError('Please enter both username and domain');
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Connecting...';
+            showLoginStatus('Requesting attestation from Vault...', false);
+
+            try {
+                const result = await apiCall('/connect', 'POST', {
+                    clientId: username,
+                    domain: domain
+                });
+
+                if (result.status === 'ERROR') {
+                    showLoginError(result.message);
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Initialize';
+                    return;
+                }
+
+                showLoginStatus('Connecting to relay server...', false);
+
+                // Wait a bit for connection to establish
+                await new Promise(resolve => setTimeout(resolve, 2000));
+
+                // Check connection status
+                const status = await apiCall('/status');
+
+                if (status.connected) {
+                    state.username = username;
+                    state.domain = domain;
+                    state.connected = true;
+
+                    showLoginStatus('Connected successfully!', true);
+                    await new Promise(resolve => setTimeout(resolve, 500));
+
+                    showChatUI();
+                    startPolling();
+                } else {
+                    showLoginError(status.error || 'Failed to connect to relay server');
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Initialize';
+                }
+            } catch (error) {
+                console.error('Connection error:', error);
+                showLoginError('Connection failed: ' + error.message);
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Initialize';
+            }
+        }
+
+        function showLoginStatus(message, isSuccess) {
+            loginStatus.textContent = message;
+            loginStatus.className = isSuccess ? 'success' : '';
+        }
+
+        function showLoginError(message) {
+            loginStatus.textContent = message;
+            loginStatus.className = 'error';
+        }
+
+        function showChatUI() {
+            loginOverlay.style.display = 'none';
+            sidebar.style.display = 'flex';
+            chatArea.style.display = 'flex';
+            currentUserEl.textContent = state.username;
+            statusDot.classList.add('connected');
+            statusText.textContent = 'Connected';
+        }
+
+        // Polling for messages and users
+        function startPolling() {
+            // Poll for messages every 2 seconds
+            state.pollInterval = setInterval(async () => {
+                if (state.activeChat) {
+                    await loadMessages(state.activeChat);
+                }
+            }, 2000);
+
+            // Poll for users every 5 seconds
+            state.userPollInterval = setInterval(loadUsers, 5000);
+
+            // Load users immediately
+            loadUsers();
+        }
+
+        async function loadUsers() {
+            try {
+                const users = await apiCall(`/users?domain=${state.domain}`);
+
+                if (Array.isArray(users) && users.length > 0) {
+                    state.users = users.filter(u => u.username !== state.username);
+                    renderUserList();
+                }
+            } catch (error) {
+                console.error('Failed to load users:', error);
+            }
+        }
+
+        function renderUserList() {
+            if (state.users.length === 0) {
+                userList.innerHTML = `
+                    <div class="empty-state">
+                        <p>No other users online</p>
+                    </div>
+                `;
+                return;
+            }
+
+            userList.innerHTML = state.users.map(user => {
+                const isOnline = user.connected === true;
+                return `
+                    <div class="user-item ${state.activeChat === user.username ? 'active' : ''}" 
+                         onclick="selectUser('${user.username}', '${user.signingPublicKey || ''}')">
+                        <div class="username">${user.username}</div>
+                        <div class="status">
+                            <span class="status-dot ${isOnline ? 'connected' : ''}"></span>
+                            ${isOnline ? 'Online' : 'Offline'}
+                            <span class="lock-icon">${user.signingPublicKey ? '🔒' : '🔓'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function selectUser(username, signingPublicKey) {
+            state.activeChat = username;
+            renderUserList();
+
+            chatHeader.style.display = 'block';
+            chatInputArea.style.display = 'flex';
+            chatTitle.textContent = username;
+            chatSubtitle.textContent = 'End-to-end encrypted • Vault verified';
+
+            // Load message history
+            await loadMessages(username);
+
+            // Initiate E2E handshake if not already done
+            try {
+                const handshakeStatus = await apiCall(`/handshake/check?peerId=${username}`);
+                if (!handshakeStatus.secured && signingPublicKey) {
+                    console.log('Initiating E2E handshake with', username);
+                    await apiCall('/handshake', 'POST', {
+                        peerId: username,
+                        peerSigningPubKey: signingPublicKey
+                    });
+                }
+            } catch (error) {
+                console.error('Handshake failed:', error);
+            }
+
+            messageInput.focus();
+        }
+
+        async function loadMessages(username) {
+            try {
+                const messages = await apiCall(`/messages?username=${username}`);
+
+                if (!state.messages.has(username)) {
+                    state.messages.set(username, []);
+                }
+
+                const currentMessages = state.messages.get(username);
+
+                // Only update if there are new messages
+                if (messages.length !== currentMessages.length) {
+                    state.messages.set(username, messages);
+                    renderMessages();
+                }
+            } catch (error) {
+                console.error('Failed to load messages:', error);
+            }
+        }
+
+        function renderMessages() {
+            if (!state.activeChat) return;
+
+            const messages = state.messages.get(state.activeChat) || [];
+
+            if (messages.length === 0) {
+                chatMessages.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Start a conversation</h3>
+                        <p>Send a message to ${state.activeChat}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            chatMessages.innerHTML = messages.map(msg => {
+                // Safety check for message data
+                const text = msg.messageText || msg.text || '';
+                const isMe = msg.isOutgoing === true || msg.me === true;
+                const timestamp = msg.timestamp || Date.now();
+
+                const time = new Date(timestamp).toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                return `
+                    <div class="message ${isMe ? 'me' : 'them'}">
+                        <div>${text}</div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const text = messageInput.value.trim();
+            if (!text || !state.activeChat) return;
+
+            try {
+                const result = await apiCall('/send', 'POST', {
+                    to: state.activeChat,
+                    text: text
+                });
+
+                if (result.status === 'SUCCESS') {
+                    messageInput.value = '';
+
+                    // Optimistically add message to UI
+                    const messages = state.messages.get(state.activeChat) || [];
+                    messages.push({
+                        messageText: text,
+                        isOutgoing: true,
+                        timestamp: Date.now()
+                    });
+                    state.messages.set(state.activeChat, messages);
+                    renderMessages();
+                } else {
+                    console.error('Failed to send message:', result.message);
+                    alert('Failed to send message: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Send error:', error);
+                alert('Failed to send message: ' + error.message);
+            }
+        }
+
+        // Event listeners
+        loginBtn.addEventListener('click', connect);
+
+        usernameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') connect();
+        });
+
+        domainInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') connect();
+        });
+
+        sendBtn.addEventListener('click', sendMessage);
+
+        messageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (state.pollInterval) clearInterval(state.pollInterval);
+            if (state.userPollInterval) clearInterval(state.userPollInterval);
+        });
+    </script>
+
+</body>
+
+</html>

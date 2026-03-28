@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-Trust Server - WebSocket Test Client</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .status.disconnected {
+            background: #fee;
+            color: #c33;
+            border: 2px solid #fcc;
+        }
+
+        .status.connected {
+            background: #efe;
+            color: #3c3;
+            border: 2px solid #cfc;
+        }
+
+        .messages {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .message {
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .message.sent {
+            background: #e3f2fd;
+            border-left: 3px solid #2196f3;
+        }
+
+        .message.received {
+            background: #f3e5f5;
+            border-left: 3px solid #9c27b0;
+        }
+
+        .message.system {
+            background: #fff3e0;
+            border-left: 3px solid #ff9800;
+        }
+
+        .timestamp {
+            color: #999;
+            font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Zero-Trust Server</h1>
+            <p>WebSocket Test Client</p>
+        </div>
+
+        <div class="content">
+            <!-- Connection Section -->
+            <div class="section">
+                <h2>Connection</h2>
+                <div id="status" class="status disconnected">
+                    ⚫ Disconnected
+                </div>
+                <div class="input-group">
+                    <label for="serverUrl">Server URL</label>
+                    <select id="serverUrl">
+                        <option value="wss://localhost:8443/ws">wss://localhost:8443/ws (TLS 1.2)</option>
+                        <option value="wss://localhost:9443/ws">wss://localhost:9443/ws (TLS 1.3)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="clientId">Client ID</label>
+                    <input type="text" id="clientId" placeholder="Enter your client ID" value="testuser">
+                </div>
+                <button id="connectBtn" onclick="connect()">Connect</button>
+                <button id="disconnectBtn" onclick="disconnect()" disabled>Disconnect</button>
+            </div>
+
+            <!-- Send Message Section -->
+            <div class="section">
+                <h2>Send Message</h2>
+                <div class="input-group">
+                    <label for="recipientId">Recipient ID</label>
+                    <input type="text" id="recipientId" placeholder="Enter recipient client ID">
+                </div>
+                <div class="input-group">
+                    <label for="messagePayload">Message</label>
+                    <textarea id="messagePayload" rows="3" placeholder="Enter your message"></textarea>
+                </div>
+                <button id="sendBtn" onclick="sendMessage()" disabled>Send Message</button>
+                <button id="handshakeBtn" onclick="initiateHandshake()" style="margin-top: 10px;">Initiate Secure
+                    Handshake</button>
+            </div>
+
+            <!-- Messages Section -->
+            <div class="section">
+                <h2>Messages</h2>
+                <div id="messages" class="messages"></div>
+                <button onclick="clearMessages()" style="margin-top: 10px;">Clear Messages</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tweetnacl@1.0.3/nacl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tweetnacl-util@0.15.1/nacl-util.min.js"></script>
+
+    <script>
+        let ws = null;
+        let isAuthenticated = false;
+
+        // E2E State
+        let identityKey = null; // Ed25519
+        let dhKeyPair = null;   // X25519
+        const sessions = new Map(); // recipientId -> { sessionKey, nonceA, nonceB }
+
+        // Initialize Keys
+        function initCrypto() {
+            // In a real app, these would be persisted
+            identityKey = nacl.sign.keyPair();
+            dhKeyPair = nacl.box.keyPair();
+            console.log("Crypto initialized. Identity Pub:", nutil.encodeBase64(identityKey.publicKey));
+        }
+        initCrypto();
+
+        function addMessage(type, content) {
+            const messagesDiv = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+
+            const timestamp = new Date().toLocaleTimeString();
+            messageDiv.innerHTML = `
+                <div class="timestamp">${timestamp}</div>
+                <div style="white-space: pre-wrap;">${content}</div>
+            `;
+
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function updateStatus(connected) {
+            const statusDiv = document.getElementById('status');
+            const connectBtn = document.getElementById('connectBtn');
+            const disconnectBtn = document.getElementById('disconnectBtn');
+            const sendBtn = document.getElementById('sendBtn');
+
+            if (connected) {
+                statusDiv.className = 'status connected';
+                statusDiv.textContent = '🟢 Connected';
+                connectBtn.disabled = true;
+                disconnectBtn.disabled = false;
+                sendBtn.disabled = !isAuthenticated;
+            } else {
+                statusDiv.className = 'status disconnected';
+                statusDiv.textContent = '⚫ Disconnected';
+                connectBtn.disabled = false;
+                disconnectBtn.disabled = true;
+                sendBtn.disabled = true;
+                isAuthenticated = false;
+                updateE2EBtn(false);
+            }
+        }
+
+        function updateE2EBtn(active) {
+            const btn = document.getElementById('handshakeBtn');
+            if (active) {
+                btn.style.background = 'linear-gradient(135deg, #48bb78 0%, #38a169 100%)';
+                btn.textContent = 'Secure Session Active';
+            } else {
+                btn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                btn.textContent = 'Initiate Secure Handshake';
+            }
+        }
+
+        function connect() {
+            const serverUrl = document.getElementById('serverUrl').value;
+            const clientId = document.getElementById('clientId').value;
+
+            if (!clientId) {
+                alert('Please enter a client ID');
+                return;
+            }
+
+            addMessage('system', `Connecting to ${serverUrl}...`);
+
+            ws = new WebSocket(serverUrl);
+
+            ws.onopen = () => {
+                addMessage('system', 'WebSocket connected! Sending AUTH...');
+
+                const authMsg = {
+                    type: 'AUTH',
+                    clientId: clientId
+                };
+                ws.send(JSON.stringify(authMsg));
+                addMessage('sent', `AUTH: ${JSON.stringify(authMsg, null, 2)}`);
+            };
+
+            ws.onmessage = async (event) => {
+                const message = JSON.parse(event.data);
+
+                if (message.type === 'ACK') {
+                    addMessage('received', JSON.stringify(message, null, 2));
+                    if (message.status === 'SUCCESS') {
+                        isAuthenticated = true;
+                        updateStatus(true);
+                    }
+                    return;
+                }
+
+                if (message.type === 'MESSAGE') {
+                    await handleIncomingMessage(message);
+                }
+            };
+
+            ws.onclose = (event) => {
+                addMessage('system', `Connection closed: ${event.reason || 'Unknown reason'}`);
+                updateStatus(false);
+            };
+
+            updateStatus(true);
+        }
+
+        async function handleIncomingMessage(message) {
+            let payload = message.payload;
+
+            // Try to parse payload as JSON for signaling
+            try {
+                if (typeof payload === 'string' && (payload.startsWith('{') || payload.startsWith('['))) {
+                    payload = JSON.parse(payload);
+                }
+            } catch (e) { }
+
+            if (payload.type === 'E2E_INIT') {
+                await handleHandshakeInit(message.from, payload);
+            } else if (payload.type === 'E2E_RESPONSE') {
+                await handleHandshakeResponse(message.from, payload);
+            } else {
+                // Actual secure message or plaintext
+                const session = sessions.get(message.from);
+                if (session && typeof message.payload === 'string' && message.payload.includes(':')) {
+                    try {
+                        const decrypted = await decryptMessage(session.key, message.payload);
+                        addMessage('received', `[SECURE] FROM ${message.from}: ${decrypted}`);
+                    } catch (e) {
+                        addMessage('received', `[ERROR] Failed to decrypt from ${message.from}`);
+                    }
+                } else {
+                    addMessage('received', `FROM ${message.from}: ${message.payload}`);
+                }
+            }
+        }
+
+        async function initiateHandshake() {
+            const to = document.getElementById('recipientId').value;
+            if (!to) return alert("Enter recipient ID");
+
+            const nonceA = nacl.randomBytes(16);
+            const ephPk = dhKeyPair.publicKey;
+
+            // Signature covers: "E2E_INIT" + ephPk + nonce + A_pub + B_pub
+            // (A_pub and B_pub are identity keys)
+            // For simplicity in this demo, we use clientId as identity anchor
+            const msg = nutil.decodeUTF8("E2E_INIT" + nutil.encodeBase64(ephPk) + nutil.encodeBase64(nonceA) + document.getElementById('clientId').value + to);
+            const sig = nacl.sign.detached(msg, identityKey.secretKey);
+
+            const payload = {
+                type: 'E2E_INIT',
+                ephemeralPubKey: nutil.encodeBase64(ephPk),
+                nonce: nutil.encodeBase64(nonceA),
+                signature: nutil.encodeBase64(sig)
+            };
+
+            sessions.set(to, { nonceA, step: 1 });
+
+            sendSignal(to, payload);
+            addMessage('system', `Sent Handshake Initiation to ${to}`);
+        }
+
+        async function handleHandshakeInit(from, payload) {
+            addMessage('system', `Received Handshake Initiation from ${from}`);
+
+            // Verify signature (identity check) - in real life we fetch from's pubkey from Vault
+            // Here we assume first time Trust-on-first-use or pre-shared identity for demo
+
+            const ephPkA = nutil.decodeBase64(payload.ephemeralPubKey);
+            const nonceA = nutil.decodeBase64(payload.nonce);
+            const nonceB = nacl.randomBytes(16);
+
+            const ephPkB = dhKeyPair.publicKey;
+
+            // Signature covers: "E2E_RESPONSE" + ephPkB + nonceB + nonceA + B_pub + A_pub
+            const msg = nutil.decodeUTF8("E2E_RESPONSE" + nutil.encodeBase64(ephPkB) + nutil.encodeBase64(nonceB) + payload.nonce + document.getElementById('clientId').value + from);
+            const sig = nacl.sign.detached(msg, identityKey.secretKey);
+
+            const responsePayload = {
+                type: 'E2E_RESPONSE',
+                ephemeralPubKey: nutil.encodeBase64(ephPkB),
+                nonce: nutil.encodeBase64(nonceB),
+                signature: nutil.encodeBase64(sig)
+            };
+
+            // Derive Shared Secret
+            const sharedSecret = nacl.scalarMult(dhKeyPair.secretKey, ephPkA);
+            const sessionKey = await deriveKey(sharedSecret, nonceA, nonceB);
+
+            sessions.set(from, { key: sessionKey, nonceA, nonceB, active: true });
+
+            sendSignal(from, responsePayload);
+            addMessage('system', `✓ Handshake complete! Secure session with ${from} established.`);
+            if (document.getElementById('recipientId').value === from) updateE2EBtn(true);
+        }
+
+        async function handleHandshakeResponse(from, payload) {
+            const session = sessions.get(from);
+            if (!session || session.step !== 1) return;
+
+            addMessage('system', `Received Handshake Response from ${from}`);
+
+            const ephPkB = nutil.decodeBase64(payload.ephemeralPubKey);
+            const nonceB = nutil.decodeBase64(payload.nonce);
+
+            const sharedSecret = nacl.scalarMult(dhKeyPair.secretKey, ephPkB);
+            const sessionKey = await deriveKey(sharedSecret, session.nonceA, nonceB);
+
+            sessions.set(from, { key: sessionKey, nonceA: session.nonceA, nonceB, active: true });
+            addMessage('system', `✓ Handshake complete! Secure session with ${from} established.`);
+            if (document.getElementById('recipientId').value === from) updateE2EBtn(true);
+        }
+
+        async function deriveKey(sharedSecret, nonceA, nonceB) {
+            const salt = new Uint8Array([...nonceA, ...nonceB]);
+            const baseKey = await crypto.subtle.importKey("raw", sharedSecret, "HKDF", false, ["deriveKey"]);
+            return crypto.subtle.deriveKey(
+                { name: "HKDF", hash: "SHA-256", salt, info: nutil.decodeUTF8("client-to-client-e2e-v1") },
+                baseKey,
+                { name: "AES-GCM", length: 256 },
+                true,
+                ["encrypt", "decrypt"]
+            );
+        }
+
+        async function encryptMessage(key, plaintext) {
+            const iv = nacl.randomBytes(12);
+            const encrypted = await crypto.subtle.encrypt(
+                { name: "AES-GCM", iv },
+                key,
+                nutil.decodeUTF8(plaintext)
+            );
+            return nutil.encodeBase64(iv) + ":" + nutil.encodeBase64(new Uint8Array(encrypted));
+        }
+
+        async function decryptMessage(key, ciphertextPair) {
+            const [ivB64, dataB64] = ciphertextPair.split(':');
+            const iv = nutil.decodeBase64(ivB64);
+            const data = nutil.decodeBase64(dataB64);
+            const decrypted = await crypto.subtle.decrypt(
+                { name: "AES-GCM", iv },
+                key,
+                data
+            );
+            return nutil.encodeUTF8(new Uint8Array(decrypted));
+        }
+
+        function sendSignal(to, payload) {
+            const msg = {
+                type: 'MESSAGE',
+                from: document.getElementById('clientId').value,
+                to: to,
+                payload: JSON.stringify(payload)
+            };
+            ws.send(JSON.stringify(msg));
+        }
+
+        function disconnect() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+            updateStatus(false);
+        }
+
+        async function sendMessage() {
+            const to = document.getElementById('recipientId').value;
+            const plaintext = document.getElementById('messagePayload').value;
+            const from = document.getElementById('clientId').value;
+
+            if (!to || !plaintext) return alert('Recipient and message required');
+
+            const session = sessions.get(to);
+            let payload = plaintext;
+
+            if (session && session.active) {
+                payload = await encryptMessage(session.key, plaintext);
+                addMessage('sent', `[SECURE] TO ${to}: ${plaintext}`);
+            } else {
+                addMessage('sent', `TO ${to}: ${plaintext}`);
+            }
+
+            const message = {
+                type: 'MESSAGE', from, to, payload
+            };
+
+            ws.send(JSON.stringify(message));
+            document.getElementById('messagePayload').value = '';
+        }
+
+        function clearMessages() {
+            document.getElementById('messages').innerHTML = '';
+        }
+
+        document.getElementById('messagePayload').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+
+</html>
