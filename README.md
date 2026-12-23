@@ -1,5 +1,7 @@
 # 🛡️ Project VBSC: Trust Nothing. Verify Everything.
 
+> **📖 For a detailed explanation, please refer to [`PROJECT_EXPLAINER.md`](./PROJECT_EXPLAINER.md) in the `secured-e2e` repository.**
+
 Welcome to **Project VBSC (Vault-Based Secure Communication)**. 
 
 Traditional secure messaging applications suffer from a fatal flaw: **Passive Centralized Trust**. If a Certificate Authority (CA) is compromised, or a central server is breached, user identities can be spoofed and metadata can be harvested. 
