@@ -76,7 +76,7 @@ VBSC doesn't believe in "one-size-fits-all" security.
 
 ---
 
-## 💬 Advanced Interview Q&A (Expert Level)
+## 💬  Q&A 
 
 ### Q: Why use HKDF before AES-GCM encryption instead of using the raw ECDH shared secret?
 > **Answer**: Using a raw shared secret directly as a symmetric key is dangerous. Shared secrets from Diffie-Hellman can have weak bits or patterns. **HKDF (HMAC-based Key Derivation Function)** acts as a "randomness extractor," producing a uniform, high-entropy key buffer. By including a "Salt" (the nonce) and "Info" (protocol context), we ensure that the same shared secret used in different contexts (e.g., attestation vs. chat) produces distinct, isolated keys.
@@ -95,6 +95,4 @@ VBSC doesn't believe in "one-size-fits-all" security.
 3. **Threshold Signatures**: Splitting the Vault's master key among multiple administrators so that no single person can authorize a change.
 
 ---
-**Document Version**: 2.0.0 (Ultra-Comprehensive)  
-**Security Status**: Verified & Audited  
-**Owner**: Systems Architect
+
